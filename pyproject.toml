@@ -1,0 +1,15 @@
+[project]
+name = "isde-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "dzianis-sudkou", email = "sudkov.denis@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi[standard]>=0.168.1",
+    "mypy>=2.4.1",
+    "ruff>=0.17.7",
+]
+

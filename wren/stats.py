@@ -18,8 +18,13 @@ def compute_stats(tickets):
             by_pri[t["priority"]] = by_pri[t["priority"]] + 1
         else:
             by_pri[t["priority"]] = 1
-    return {"total": len(tickets), "by_status": by_status, "by_category": by_cat, "by_priority": by_pri,
-            "generated": str(datetime.datetime.now())}
+    return {
+        "total": len(tickets),
+        "by_status": by_status,
+        "by_category": by_cat,
+        "by_priority": by_pri,
+        "generated": str(datetime.datetime.now()),
+    }
 
 
 def fmt_ticket(t):

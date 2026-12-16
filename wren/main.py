@@ -20,13 +20,30 @@ def index():
     rows = ""
     for t in storage.TICKETS:
         if t["status"] != "closed":
-            rows += "<tr><td>" + str(t["id"]) + "</td><td>" + t["title"] + "</td><td>" + t["category"] + \
-                    "</td><td>" + t["priority"] + "</td><td>" + t["status"] + "</td><td>" + t["due"][:16] + "</td></tr>"
-    html = """<html><head><title>wren</title>
+            rows += (
+                "<tr><td>"
+                + str(t["id"])
+                + "</td><td>"
+                + t["title"]
+                + "</td><td>"
+                + t["category"]
+                + "</td><td>"
+                + t["priority"]
+                + "</td><td>"
+                + t["status"]
+                + "</td><td>"
+                + t["due"][:16]
+                + "</td></tr>"
+            )
+    html = (
+        """<html><head><title>wren</title>
 <style>body{font-family:sans-serif;margin:2em} td,th{padding:4px 10px;border-bottom:1px solid #ddd}</style>
 </head><body><h1>wren service desk</h1>
 <p>Open tickets</p><table><tr><th>#</th><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Due</th></tr>
-""" + rows + "</table></body></html>"
+"""
+        + rows
+        + "</table></body></html>"
+    )
     return html
 
 
@@ -92,7 +109,11 @@ async def add_comment(id: int, request: Request):
     t = storage.find(id)
     if t == None:
         raise HTTPException(404, "not found")
-    c = {"author": data.get("author", "anonymous"), "text": data["text"], "at": datetime.datetime.now().isoformat()}
+    c = {
+        "author": data.get("author", "anonymous"),
+        "text": data["text"],
+        "at": datetime.datetime.now().isoformat(),
+    }
     t["comments"].append(c)
     storage.save()
     return t
